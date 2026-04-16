@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ContiQ - Panel de Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-blue-800 mb-8">ContiQ: Sistema Contable</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Registrar Cliente</h2>
+                <input id="c_nombre" type="text" placeholder="Nombre" class="w-full mb-2 p-2 border rounded">
+                <input id="c_nit" type="text" placeholder="NIT" class="w-full mb-2 p-2 border rounded">
+                <input id="c_email" type="text" placeholder="Email" class="w-full mb-4 p-2 border rounded">
+                <button onclick="crearCliente()" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Guardar Cliente</button>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow col-span-2">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Crear Factura Detallada</h2>
+                <div class="grid grid-cols-3 gap-4 mb-4">
+                    <input id="item_desc" type="text" placeholder="Producto" class="p-2 border rounded">
+                    <input id="item_cant" type="number" placeholder="Cant" class="p-2 border rounded">
+                    <input id="item_precio" type="number" placeholder="Precio Unit" class="p-2 border rounded">
+                </div>
+                <button onclick="agregarALista()" class="mb-4 bg-gray-500 text-white px-4 py-2 rounded text-sm text-center"> + Añadir Item </button>
+                
+                <table class="w-full mb-4 border-collapse border border-gray-200">
+                    <thead><tr class="bg-gray-100"><th>Desc</th><th>Cant</th><th>Precio</th></tr></thead>
+                    <tbody id="lista_items"></tbody>
+                </table>
+
+                <input id="f_nit_cliente" type="text" placeholder="NIT del Cliente" class="w-full mb-2 p-2 border rounded">
+                <button onclick="enviarFacturaCompleta()" class="w-full bg-green-600 text-white p-2 rounded">Generar Factura y XML</button>
+            </div>
+        </div>
+
+        <div id="resultado" class="mt-8 p-4 bg-gray-200 rounded hidden text-sm font-mono"></div>
+    </div>
+
+    <script>
+        const API_URL = "http://127.0.0.1:8050";
+        let itemsFactura = []; // Lista temporal de productos
+
+        // Función para añadir productos a la tabla visual
+        function agregarALista() {
+            const desc = document.getElementById('item_desc').value;
+            const cant = parseFloat(document.getElementById('item_cant').value);
+            const precio = parseFloat(document.getElementById('item_precio').value);
+
+            if (!desc || !cant || !precio) {
+                alert("Por favor completa los datos del producto");
+                return;
+            }
+
+            // 1. Guardar en el array para enviar luego
+            itemsFactura.push({ descripcion: desc, cantidad: cant, precio_unitario: precio });
+
+            // 2. Actualizar la tabla visualmente
+            const tabla = document.getElementById('lista_items');
+            const fila = `<tr>
+                <td class="border p-1">${desc}</td>
+                <td class="border p-1 text-center">${cant}</td>
+                <td class="border p-1 text-right">$${precio.toLocaleString()}</td>
+            </tr>`;
+            tabla.innerHTML += fila;
+
+            // 3. Limpiar campos
+            document.getElementById('item_desc').value = "";
+            document.getElementById('item_cant').value = "";
+            document.getElementById('item_precio').value = "";
+        }
+
+        async function enviarFacturaCompleta() {
+        const nit = document.getElementById('f_nit_cliente').value;
+        
+        if (itemsFactura.length === 0 || !nit) {
+            alert("Añade productos y el NIT del cliente");
+            return;
+        }
+
+        const resFactura = await fetch(`${API_URL}/facturar_completo/?nit_cliente=${nit}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(itemsFactura)
+        });
+
+        const dataFactura = await resFactura.json();
+
+        if (!resFactura.ok) {
+            alert(dataFactura.detail || "Error al facturar");
+            return;
+        }
+
+        // Usar los campos correctos que devuelve el backend
+        const resXml = await fetch(`${API_URL}/generar-xml/${dataFactura.factura_id}`);
+        const dataXml = await resXml.json();
+
+        const div = document.getElementById('resultado');
+        div.classList.remove('hidden');
+        div.innerHTML = `
+            <strong>Factura ${dataFactura.factura_numero} generada con éxito</strong><br>
+            ${dataXml.mensaje}
+        `;
+        
+        itemsFactura = [];
+        document.getElementById('lista_items').innerHTML = "";
+    }
+
+        async function crearCliente() {
+            const params = new URLSearchParams({
+                nombre: document.getElementById('c_nombre').value,
+                nit: document.getElementById('c_nit').value,
+                email: document.getElementById('c_email').value
+            });
+            const res = await fetch(`${API_URL}/clientes/?${params}`, { method: 'POST' });
+            const data = await res.json();
+            alert(data.mensaje || "Error");
+        }
+    </script>
+</body>
+</html>

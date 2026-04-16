@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" 
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" 
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+    <cbc:CustomizationID>10</cbc:CustomizationID>
+    <cbc:ID>SETP24</cbc:ID>
+    <cbc:UUID schemeName="CUFE-SHA384">2da154c06e595c6cbbba558ad117bc33dfc6b3ca691276f77d96c6633e39cddba719551d56d57bf4cf24a43d9ed101e7</cbc:UUID>
+    <cbc:IssueDate>2026-04-15</cbc:IssueDate>
+    <cbc:IssueTime>11:47:59</cbc:IssueTime>
+    <cbc:InvoiceTypeCode>01</cbc:InvoiceTypeCode>
+    
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="4" schemeName="NIT">901234567-1</cbc:ID>
+            </cac:PartyIdentification>
+            <cac:PartyName>
+                <cbc:Name>MI EMPRESA SAS</cbc:Name>
+            </cac:PartyName>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cac:PartyTaxScheme>
+                <cbc:RegistrationName>elmer jurado</cbc:RegistrationName>
+                <cbc:CompanyID>76320287</cbc:CompanyID>
+            </cac:PartyTaxScheme>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="COP">1000000.0</cbc:LineExtensionAmount>
+        <cbc:TaxInclusiveAmount currencyID="COP">1190000.0</cbc:TaxInclusiveAmount>
+        <cbc:PayableAmount currencyID="COP">1190000.0</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="COP">190000.0</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="COP">1000000.0</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="COP">190000.0</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cac:TaxScheme>
+                    <cbc:Name>IVA</cbc:Name>
+                    <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    
+
+    <cac:InvoiceLine>
+        <cbc:ID>1</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="NIU">100</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="COP">1000000.0</cbc:LineExtensionAmount>
+        <cac:Item>
+            <cbc:Description>purabay</cbc:Description>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="COP">10000.0</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+    
+</Invoice>

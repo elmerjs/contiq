@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+    <cbc:CustomizationID>10</cbc:CustomizationID>
+    <cbc:ID>SETP27</cbc:ID>
+    <cbc:UUID schemeName="CUFE-SHA384">2f3b53e74e785a32e33cc5deec4bdf232d449bab2827ff863bc980b8e4293f83656474a0797bfe28678e0fba43782145</cbc:UUID>
+    <cbc:IssueDate>2026-04-15</cbc:IssueDate>
+    <cbc:IssueTime>11:56:04</cbc:IssueTime>
+    <cbc:InvoiceTypeCode>01</cbc:InvoiceTypeCode>
+    
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="4" schemeName="NIT">901234567-1</cbc:ID>
+            </cac:PartyIdentification>
+            <cac:PartyName>
+                <cbc:Name>MI EMPRESA SAS</cbc:Name>
+            </cac:PartyName>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cac:PartyTaxScheme>
+                <cbc:RegistrationName>elmer jurado</cbc:RegistrationName>
+                <cbc:CompanyID>76320287</cbc:CompanyID>
+            </cac:PartyTaxScheme>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="COP">50000.0</cbc:LineExtensionAmount>
+        <cbc:TaxInclusiveAmount currencyID="COP">59500.0</cbc:TaxInclusiveAmount>
+        <cbc:PayableAmount currencyID="COP">59500.0</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="COP">9500.0</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="COP">50000.0</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="COP">9500.0</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cac:TaxScheme>
+                    <cbc:Name>IVA</cbc:Name>
+                    <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    
+
+    <cac:InvoiceLine>
+        <cbc:ID>1</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="NIU">5</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="COP">50000.0</cbc:LineExtensionAmount>
+        <cac:Item>
+            <cbc:Description>pruaxc</cbc:Description>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="COP">10000.0</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+    
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>HeTokJVLN66EcnHs9ervNvywGLj1MGuq/YwRZ1707ek=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>Gyu0INE4VmlPfwtUoB4Ta3AVXwKQ4l0qJMGz6CmozoCHuqBBYWiXamJCfpZhHC+UA+Ivnhc0iIauBspokAMcK9Uu3xczthQCU0AxTj4inVY8Tii9Nf5xEslP1mplxjoTLMZZFdav/taGGmosraMPLeO05HbEk6WXlcM6zNyErhsPtZLUIh/qW+IpcKWPVmCeDecmCxBn6a3hpSN+zJ2PCpSXWvDhjfcNfL009uYW4vqnzFWpl4Sfy9Vjbo03/YCGg7Ts8GSKbUtgQL/G9LIldKYeDhxHja+RGUysjabMP8x0Qx+AFQTZPMLV3PGTSYgw8vVEdhdNkDbphT2dhyuEbg==</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIDzzCCAregAwIBAgIUSAyjRjN0DgGjqrBgzxus1yWgkWcwDQYJKoZIhvcNAQEL
+BQAwdzELMAkGA1UEBhMCQ08xDzANBgNVBAgMBkJvZ290YTEPMA0GA1UEBwwGQm9n
+b3RhMSIwIAYDVQQKDBlKVVJBRE8gU09UTyBFTE1FUiBHRVJBUkRPMQ8wDQYDVQQL
+DAZDb250aVExETAPBgNVBAMMCDc2MzIwMjg3MB4XDTI2MDQxNTE2MjAzNFoXDTI3
+MDQxNTE2MjAzNFowdzELMAkGA1UEBhMCQ08xDzANBgNVBAgMBkJvZ290YTEPMA0G
+A1UEBwwGQm9nb3RhMSIwIAYDVQQKDBlKVVJBRE8gU09UTyBFTE1FUiBHRVJBUkRP
+MQ8wDQYDVQQLDAZDb250aVExETAPBgNVBAMMCDc2MzIwMjg3MIIBIjANBgkqhkiG
+9w0BAQEFAAOCAQ8AMIIBCgKCAQEArw5QGrANhZ8LoULGBKDE2rna6as/hnzoHT/Y
+QJcmXalmqak8BzyJuNjt7DtjmEQMG09Hb2FqWeF1vinlI/fZPnPjQ1TThiAhNdxq
+fXBdCcVudxSKbQiYuIMff1LSqx56xw0YIdnv1L4XvmDufBr18YuoJUiX84U/bbxa
+R8Qj4P7e6bxIs5RgNCKRN8WrnQhI+oZlMlCCuliTube2UGtAHShzFG5X8e8GK4Gp
+y6vyqwllBzWlK7ZAlbqaFO80FtXbpblK1QXwNLNLG8RFTaxT0zNaG6LNVvgYtxEI
+AHHo+VAAERn94C/9r8RZEM6i1L8vwOGHJ4DkZXqNZjn+nWQtmQIDAQABo1MwUTAd
+BgNVHQ4EFgQUXny1smZg2oosizE+T5+0zrsP8gAwHwYDVR0jBBgwFoAUXny1smZg
+2oosizE+T5+0zrsP8gAwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOC
+AQEAT+jSxd9DwXI65XOvFDtjY17mKOUcftJ2ocVi9fo0xE2U0zMXCVuLsO7wWCJB
+vE4GdbJ+jL9WLxWhUElv5oDdkaOcfNo5vFNjaqxuPQpGnYpolikXXwJ2rtunLtvC
+0EtttEkpXaNiTJftzIPK+wcTkyC0VNl54+e2TEdOL5LLS7FiZkBUPNAh7rLODluU
+rYSlZ0ze2pWnZG4bQVdi0Aoqu4ONqEwLm3K3NiBSkkwqPTDeXdZ9rBlCiXQ3u7u7
+PDL6danJQ7nUkTBP0xNMoZ42oircMXGLZHo51tUXX4eBSelhhzrVcVn0xUS8MYyO
+aypFWsx/BThOtjaf2YW4osJCsw==
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature></Invoice>

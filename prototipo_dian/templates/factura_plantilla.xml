@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" 
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" 
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+    <cbc:CustomizationID>10</cbc:CustomizationID>
+    <cbc:ID>{{ cabecera.prefijo }}{{ cabecera.numero }}</cbc:ID>
+    <cbc:UUID schemeName="CUFE-SHA384">{{ seguridad.cufe }}</cbc:UUID>
+    <cbc:IssueDate>{{ cabecera.fecha }}</cbc:IssueDate>
+    <cbc:IssueTime>{{ cabecera.hora }}</cbc:IssueTime>
+    <cbc:InvoiceTypeCode>01</cbc:InvoiceTypeCode>
+    
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="4" schemeName="NIT">{{ emisor.nit }}</cbc:ID>
+            </cac:PartyIdentification>
+            <cac:PartyName>
+                <cbc:Name>{{ emisor.razon_social }}</cbc:Name>
+            </cac:PartyName>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cac:PartyTaxScheme>
+                <cbc:RegistrationName>{{ adquiriente.nombre }}</cbc:RegistrationName>
+                <cbc:CompanyID>{{ adquiriente.nit }}</cbc:CompanyID>
+            </cac:PartyTaxScheme>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="COP">{{ totales.subtotal }}</cbc:LineExtensionAmount>
+        <cbc:TaxInclusiveAmount currencyID="COP">{{ totales.total }}</cbc:TaxInclusiveAmount>
+        <cbc:PayableAmount currencyID="COP">{{ totales.total }}</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="COP">{{ totales.iva }}</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="COP">{{ totales.subtotal }}</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="COP">{{ totales.iva }}</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cac:TaxScheme>
+                    <cbc:Name>IVA</cbc:Name>
+                    <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    {% for item in items %}
+
+    <cac:InvoiceLine>
+        <cbc:ID>{{ loop.index }}</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="NIU">{{ item.cantidad }}</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="COP">{{ item.subtotal }}</cbc:LineExtensionAmount>
+        <cac:Item>
+            <cbc:Description>{{ item.descripcion }}</cbc:Description>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="COP">{{ item.precio_unitario }}</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+    {% endfor %}
+</Invoice>
